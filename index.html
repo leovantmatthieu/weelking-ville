@@ -25,11 +25,27 @@ h1{margin:0 0 6px;font-size:19px;line-height:1.2;font-weight:700}
 #pw{box-sizing:border-box;height:48px;width:min(200px,60vw);font:400 17px system-ui,-apple-system,sans-serif;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(14,17,20,.82);color:#fff}
 #pw:focus-visible,button:focus-visible{outline:2px solid #c6ff1a;outline-offset:2px}
 button{height:48px;padding:0 24px;border:0;border-radius:12px;font:700 17px "DIN Alternate",Bahnschrift,system-ui,sans-serif;background:#c6ff1a;color:#10160a}
-#msg,#aide{margin:0;max-width:320px;font-size:15px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-#aide{font-size:14px;color:#d5dbd0}
+#msg{margin:0;max-width:320px;font-size:15px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 #bar{width:min(100%,280px);height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
 #bar i{display:block;height:100%;width:100%;background:#c6ff1a;transform:scaleX(0);transform-origin:0 50%}
+body.inst::before{background:rgba(8,10,13,.72)}
+body.inst #box{inset:0;width:auto;display:grid;grid-template:'t i' auto 'l i' auto/minmax(190px,300px) minmax(0,470px);justify-content:center;align-content:center;gap:8px 44px;padding:14px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));overflow:auto}
+body.inst #msg,body.inst #bar{display:none}
+#inst{grid-area:i;align-self:center}#la{grid-area:l;justify-self:start}
+body.inst #t1{grid-area:t;align-self:end}
+#t1{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#t1 h1{margin:0;font-size:21px}#t1 p{margin:0;font-size:15px;line-height:1.4;color:#d5dbd0}
+#inst ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#inst li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;min-height:54px;font-size:16px;line-height:1.3}
+#inst li>span:first-child{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.13);display:grid;place-items:center}
+#inst li svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:none}
+#inst li img{width:44px;height:44px;border-radius:11px;display:block}
+#inst b{color:#c6ff1a;font-weight:700}#inst small{display:block;font-size:13.5px;color:#c3cabd;margin-top:2px}
+#la{height:44px;padding:0;background:none;color:#d5dbd0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+@media (max-height:350px){#inst ol{gap:3px}#inst li{min-height:48px;font-size:15px}#inst li>span:first-child,#inst li img{width:40px;height:40px}#inst small{font-size:13px;margin-top:0}}
 @media (orientation:portrait){
+  body.inst #box{inset:0;grid-template:'t' auto 'i' auto 'l' auto/minmax(0,420px);align-content:start;gap:22px;padding:max(28px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+  body.inst{background:#0b0d10 url(ouverture.jpg) 48% 0/auto 100% no-repeat}body.inst::before{background:rgba(8,10,13,.8)}
   body{background:#0b0d10 url(ouverture.jpg) 48% 0/auto 52vh no-repeat}
   body::before{background:linear-gradient(180deg,rgba(11,13,16,0) 0%,rgba(11,13,16,0) 34vh,rgba(11,13,16,.94) 49vh,#0b0d10 52vh)}
   #box{inset:50vh 0 0 0;width:auto;justify-content:flex-start;padding:0 24px max(28px,env(safe-area-inset-bottom))}
@@ -37,21 +53,28 @@ button{height:48px;padding:0 24px;border:0;border-radius:12px;font:700 17px "DIN
 </style>
 </head>
 <body>
-<main id="box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.3 100" role="img" aria-label="Weelking" ><path fill="#fff" d="M21.3 0L43.3 0L41.7 64L63.7 12L79.7 12L79.7 64L105.3 0L127.3 0L85 100L62 100L62.4 56L44 100L21 100ZM136.3 0L196.3 0L192 20L154 20L149.8 40L180.8 40L176.7 59L145.7 59L141.3 80L179.3 80L175 100L115 100ZM205.3 0L265.3 0L261 20L223 20L218.8 40L249.8 40L245.7 59L214.7 59L210.3 80L248.3 80L244 100L184 100ZM274.3 0L296.3 0L279.3 80L314.3 80L310 100L253 100Z"/><path fill="#c6ff1a" d="M340.3 0L362.3 0L354.4 37L386.3 0L413.3 0L372.5 46L394 100L367 100L354.2 66L346.3 75L341 100L319 100ZM425.3 42L447.3 42L435 100L413 100ZM475.3 0L499.3 0L515.1 57L527.3 0L549.3 0L528 100L504 100L488.1 43L476 100L454 100ZM572.3 0L631.3 0L627 20L581 20L574.9 25L564.3 75L568.3 80L592.3 80L596.1 62L582.1 62L585.9 44L621.9 44L610 100L551 100L540 86L555.3 14ZM418.2 33L419.8 7L430.2 19L445.3 0L452.2 19L467.8 7L458.2 33Z"/></svg><h1>Essai de la ville</h1>
+<main id="box"><div id="t1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.3 100" role="img" aria-label="Weelking" ><path fill="#fff" d="M21.3 0L43.3 0L41.7 64L63.7 12L79.7 12L79.7 64L105.3 0L127.3 0L85 100L62 100L62.4 56L44 100L21 100ZM136.3 0L196.3 0L192 20L154 20L149.8 40L180.8 40L176.7 59L145.7 59L141.3 80L179.3 80L175 100L115 100ZM205.3 0L265.3 0L261 20L223 20L218.8 40L249.8 40L245.7 59L214.7 59L210.3 80L248.3 80L244 100L184 100ZM274.3 0L296.3 0L279.3 80L314.3 80L310 100L253 100Z"/><path fill="#c6ff1a" d="M340.3 0L362.3 0L354.4 37L386.3 0L413.3 0L372.5 46L394 100L367 100L354.2 66L346.3 75L341 100L319 100ZM425.3 42L447.3 42L435 100L413 100ZM475.3 0L499.3 0L515.1 57L527.3 0L549.3 0L528 100L504 100L488.1 43L476 100L454 100ZM572.3 0L631.3 0L627 20L581 20L574.9 25L564.3 75L568.3 80L592.3 80L596.1 62L582.1 62L585.9 44L621.9 44L610 100L551 100L540 86L555.3 14ZM418.2 33L419.8 7L430.2 19L445.3 0L452.2 19L467.8 7L458.2 33Z"/></svg><h1>Essai de la ville</h1><p id="t2" hidden>Installe le jeu pour l'avoir en plein écran, sans les barres de Safari.</p></div>
+<section id="inst" hidden><ol>
+<li><span><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5 12 2.8l4 3.7M7.5 10H5.5v11h13V10h-2"/></svg></span><span>Touche <b>Partager</b><small>Tu ne le vois pas ? Touche d'abord « … ».</small></span></li>
+<li><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg></span><span>Choisis <b>Sur l'écran d'accueil</b><small>Descends dans la liste si besoin.</small></span></li>
+<li><span><svg viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="12" rx="6" fill="#34c759" stroke="none"/><circle cx="17" cy="12" r="4.8" fill="#fff" stroke="none"/></svg></span><span>Laisse <b>Ouvrir comme app web</b> allumé, puis <b>Ajouter</b><small>Éteint, le jeu s'ouvrirait encore avec les barres.</small></span></li>
+<li><span><img src="icon-180.png" alt=""></span><span>Quitte Safari et touche l'icône <b>Essai ville</b><small>Une ancienne icône ouvre Safari ? Supprime-la avant.</small></span></li>
+</ol></section><button id="la" type="button" hidden>Jouer ici quand même</button>
 <form id="f" hidden><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe"><button type="submit">Ouvrir</button></form>
 <button id="re" type="button" hidden>Réessayer</button>
 <div id="bar" hidden><i></i></div>
 <p id="msg" role="status">Chargement…</p>
-<p id="aide" hidden></p></main>
+</main>
 <script>
 /* essai à part : fichiers chiffrés (AES-256, clé tirée du mot de passe), gardés chiffrés sur le téléphone après le premier téléchargement.
    Rien n'est partagé avec le vrai jeu : autre dossier, autre icône, autres noms en mémoire (wkv-…). */
 (async()=>{
 const el=i=>document.getElementById(i),say=t=>{el('msg').textContent=t},enc=new TextEncoder(),
  LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}},
- app=navigator.standalone===true||['standalone','fullscreen'].some(m=>matchMedia('(display-mode:'+m+')').matches);
+ ios='standalone' in navigator&&navigator.maxTouchPoints>1,app=navigator.standalone===true||['standalone','fullscreen'].some(m=>matchMedia('(display-mode:'+m+')').matches);
 if(!window.crypto||!crypto.subtle||!window.DecompressionStream){say('Ce navigateur est trop ancien pour ouvrir le jeu : mets à jour ton iPhone.');return}
-if(!app&&navigator.maxTouchPoints>1){el('aide').textContent='Pour jouer en plein écran : touche Partager, puis « Sur l\'écran d\'accueil », et ouvre l\'essai depuis sa nouvelle icône.';el('aide').hidden=false}
+/* dans Safari sur iPhone : on n'ouvre pas le jeu, on montre comment l'installer (sinon les barres de Safari restent à l'écran) */
+if(ios&&!app){document.body.classList.add('inst');el('inst').hidden=el('t2').hidden=el('la').hidden=false;await new Promise(r=>{el('la').onclick=r});document.body.classList.remove('inst');el('inst').hidden=el('t2').hidden=el('la').hidden=true}
 async function dec(buf,pw){const iv=buf.subarray(20,36),ct=buf.subarray(68),b=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']),
   k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:buf.slice(4,20),iterations:200000},b,512)),hk=await crypto.subtle.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']),
   s=new Uint8Array(16+ct.length);s.set(iv);s.set(ct,16);if(!await crypto.subtle.verify('HMAC',hk,buf.slice(36,68),s))return null;
@@ -75,7 +98,7 @@ async function ouvrir(pw){el('f').hidden=el('re').hidden=true;say('Ouverture…'
       const d=await dec(await lit(m.f[i][0]),pw);if(!d)throw 0;const u=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).blob(),
         n=new DataView(await u.slice(0,4).arrayBuffer()).getUint32(0,true);
       for(const [f,o,l] of JSON.parse(await u.slice(4,4+n).text())){const b=u.slice(4+n+o,4+n+o+l,T[f.split('.').pop()]||'');if(f==='index.html')page=await b.text();else F[f]=b}}
-    document.open();document.write(page);document.close()}
+    page=page.replace('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Essai ville"></head>');document.open();document.write(page);document.close()}
   catch(e){console.error(e);dl=null;rate(pw)}}
 function rate(pw){ouvre=0;el('bar').hidden=true;say('Chargement impossible : vérifie ta connexion.');el('re').hidden=false;el('re').onclick=()=>ouvrir(pw)}
 el('f').addEventListener('submit',e=>{e.preventDefault();const p=el('pw').value.trim();if(p)ouvrir(p)});
