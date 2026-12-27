@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Weelking, essai de la ville</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Essai ville">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;color:#fff;background:#0b0d10}
+body{background:#0b0d10 url(ouverture.jpg) 60% 70%/cover no-repeat;font-family:"DIN Alternate",Bahnschrift,system-ui,-apple-system,sans-serif}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,rgba(8,10,13,.9) 0%,rgba(8,10,13,.66) 32%,rgba(8,10,13,.1) 60%,rgba(8,10,13,0) 74%)}
+#box{position:fixed;inset:0 auto 0 0;width:min(44vw,360px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:20px 20px 20px max(28px,env(safe-area-inset-left))}
+#box svg{display:block;width:min(100%,290px);height:auto;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+h1{margin:0 0 6px;font-size:19px;line-height:1.2;font-weight:700}
+#f{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+#pw{box-sizing:border-box;height:48px;width:min(200px,60vw);font:400 17px system-ui,-apple-system,sans-serif;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(14,17,20,.82);color:#fff}
+#pw:focus-visible,button:focus-visible{outline:2px solid #c6ff1a;outline-offset:2px}
+button{height:48px;padding:0 24px;border:0;border-radius:12px;font:700 17px "DIN Alternate",Bahnschrift,system-ui,sans-serif;background:#c6ff1a;color:#10160a}
+#msg,#aide{margin:0;max-width:320px;font-size:15px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#aide{font-size:14px;color:#d5dbd0}
+#bar{width:min(100%,280px);height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:#c6ff1a;transform:scaleX(0);transform-origin:0 50%}
+@media (orientation:portrait){
+  body{background:#0b0d10 url(ouverture.jpg) 48% 0/auto 52vh no-repeat}
+  body::before{background:linear-gradient(180deg,rgba(11,13,16,0) 0%,rgba(11,13,16,0) 34vh,rgba(11,13,16,.94) 49vh,#0b0d10 52vh)}
+  #box{inset:50vh 0 0 0;width:auto;justify-content:flex-start;padding:0 24px max(28px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<main id="box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.3 100" role="img" aria-label="Weelking" ><path fill="#fff" d="M21.3 0L43.3 0L41.7 64L63.7 12L79.7 12L79.7 64L105.3 0L127.3 0L85 100L62 100L62.4 56L44 100L21 100ZM136.3 0L196.3 0L192 20L154 20L149.8 40L180.8 40L176.7 59L145.7 59L141.3 80L179.3 80L175 100L115 100ZM205.3 0L265.3 0L261 20L223 20L218.8 40L249.8 40L245.7 59L214.7 59L210.3 80L248.3 80L244 100L184 100ZM274.3 0L296.3 0L279.3 80L314.3 80L310 100L253 100Z"/><path fill="#c6ff1a" d="M340.3 0L362.3 0L354.4 37L386.3 0L413.3 0L372.5 46L394 100L367 100L354.2 66L346.3 75L341 100L319 100ZM425.3 42L447.3 42L435 100L413 100ZM475.3 0L499.3 0L515.1 57L527.3 0L549.3 0L528 100L504 100L488.1 43L476 100L454 100ZM572.3 0L631.3 0L627 20L581 20L574.9 25L564.3 75L568.3 80L592.3 80L596.1 62L582.1 62L585.9 44L621.9 44L610 100L551 100L540 86L555.3 14ZM418.2 33L419.8 7L430.2 19L445.3 0L452.2 19L467.8 7L458.2 33Z"/></svg><h1>Essai de la ville</h1>
+<form id="f" hidden><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe"><button type="submit">Ouvrir</button></form>
+<button id="re" type="button" hidden>Réessayer</button>
+<div id="bar" hidden><i></i></div>
+<p id="msg" role="status">Chargement…</p>
+<p id="aide" hidden></p></main>
+<script>
+/* essai à part : fichiers chiffrés (AES-256, clé tirée du mot de passe), gardés chiffrés sur le téléphone après le premier téléchargement.
+   Rien n'est partagé avec le vrai jeu : autre dossier, autre icône, autres noms en mémoire (wkv-…). */
+(async()=>{
+const el=i=>document.getElementById(i),say=t=>{el('msg').textContent=t},enc=new TextEncoder(),
+ LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}},
+ app=navigator.standalone===true||['standalone','fullscreen'].some(m=>matchMedia('(display-mode:'+m+')').matches);
+if(!window.crypto||!crypto.subtle||!window.DecompressionStream){say('Ce navigateur est trop ancien pour ouvrir le jeu : mets à jour ton iPhone.');return}
+if(!app&&navigator.maxTouchPoints>1){el('aide').textContent='Pour jouer en plein écran : touche Partager, puis « Sur l\'écran d\'accueil », et ouvre l\'essai depuis sa nouvelle icône.';el('aide').hidden=false}
+async function dec(buf,pw){const iv=buf.subarray(20,36),ct=buf.subarray(68),b=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']),
+  k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:buf.slice(4,20),iterations:200000},b,512)),hk=await crypto.subtle.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']),
+  s=new Uint8Array(16+ct.length);s.set(iv);s.set(ct,16);if(!await crypto.subtle.verify('HMAC',hk,buf.slice(36,68),s))return null;
+  return crypto.subtle.decrypt({name:'AES-CBC',iv:buf.slice(20,36)},await crypto.subtle.importKey('raw',k.slice(0,32),{name:'AES-CBC'},false,['decrypt']),ct)}
+let M=null;async function plan(){if(M)return M;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();M=JSON.parse(t);LS.set('wkv-plan',t)}catch(_){M=JSON.parse(LS.get('wkv-plan')||'null')}if(!M)throw 0;return M}
+const mo=b=>Math.round(b/1048576);
+let dl=null;function charge(){return dl||(dl=(async()=>{const m=await plan(),tot=m.f.reduce((a,x)=>a+x[1],0);let K=null;try{K=await caches.open('wkv')}catch(_){}
+  const av=[];let fait=0,neuf=0;const vu=()=>{el('bar').hidden=false;el('bar').firstChild.style.transform='scaleX('+(fait/tot)+')';if(ouvre&&neuf)say('Téléchargement : '+mo(fait)+' Mo sur '+mo(tot)+(fait<tot?', une seule fois.':'.'))};
+  for(const [n,z] of m.f){let r=K&&await K.match(n).catch(()=>0);if(r&&+(r.headers.get('content-length')||z)===z){fait+=z;vu();continue}
+    neuf=1;r=await fetch(n);if(!r.ok)throw 0;const u=new Uint8Array(z);let p=0;const rd=r.body.getReader();for(;;){const c=await rd.read();if(c.done)break;if(p+c.value.length>z)throw 0;u.set(c.value,p);p+=c.value.length;fait+=c.value.length;vu()}
+    if(p!==z)throw 0;let g=0;if(K)try{await K.put(n,new Response(u,{headers:{'content-length':z}}));g=1}catch(_){}if(!g)av[n]=u}
+  if(K)try{const ok=m.f.map(x=>new URL(x[0],location.href).href);for(const q of await K.keys())if(!ok.includes(q.url))await K.delete(q)}catch(_){}
+  return async n=>{if(av[n]){const u=av[n];delete av[n];return u}return new Uint8Array(await (await K.match(n)).arrayBuffer())}})())}
+let ouvre=0;const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ouvrir(pw){el('f').hidden=el('re').hidden=true;say('Ouverture…');let m;
+  try{m=await plan()}catch(_){rate(pw);return}
+  if(!await dec(b64(m.p),pw).catch(()=>null)){el('f').hidden=false;el('pw').value='';say('Mot de passe incorrect.');return}
+  LS.set('wkv-pw',pw);ouvre=1;
+  try{const lit=await charge(),F=window.__wkv={};let page=null;const T={js:'text/javascript',json:'application/json',txt:'application/json',webp:'image/webp'};
+    for(let i=0;i<m.f.length;i++){say('Préparation du jeu…');el('bar').firstChild.style.transform='scaleX('+(i+1)/m.f.length+')';
+      const d=await dec(await lit(m.f[i][0]),pw);if(!d)throw 0;const u=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).blob(),
+        n=new DataView(await u.slice(0,4).arrayBuffer()).getUint32(0,true);
+      for(const [f,o,l] of JSON.parse(await u.slice(4,4+n).text())){const b=u.slice(4+n+o,4+n+o+l,T[f.split('.').pop()]||'');if(f==='index.html')page=await b.text();else F[f]=b}}
+    document.open();document.write(page);document.close()}
+  catch(e){console.error(e);dl=null;rate(pw)}}
+function rate(pw){ouvre=0;el('bar').hidden=true;say('Chargement impossible : vérifie ta connexion.');el('re').hidden=false;el('re').onclick=()=>ouvrir(pw)}
+el('f').addEventListener('submit',e=>{e.preventDefault();const p=el('pw').value.trim();if(p)ouvrir(p)});
+const g=LS.get('wkv-pw');if(g){ouvrir(g);return}
+el('f').hidden=false;say('Le même mot de passe que ton jeu, une seule fois.');
+})();
+</script>
+</body>
+</html>
