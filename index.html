@@ -41,7 +41,8 @@ body.inst #t1{grid-area:t;align-self:end}
 #inst li svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:none}
 #inst li img{width:44px;height:44px;border-radius:11px;display:block}
 #inst b{color:#c6ff1a;font-weight:700}#inst small{display:block;font-size:13.5px;color:#c3cabd;margin-top:2px}
-#la{height:44px;padding:0;background:none;color:#d5dbd0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+#ar{display:flex;flex-direction:column;align-items:flex-start;gap:10px}#ar p{margin:0;font-size:17px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.8)}#ar b{color:#c6ff1a;font-weight:700}
+#la,#an{height:44px;padding:0;background:none;color:#d5dbd0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 @media (max-height:350px){#inst ol{gap:3px}#inst li{min-height:48px;font-size:15px}#inst li>span:first-child,#inst li img{width:40px;height:40px}#inst small{font-size:13px;margin-top:0}}
 @media (orientation:portrait){
   body.inst #box{inset:0;grid-template:'t' auto 'i' auto 'l' auto/minmax(0,420px);align-content:start;gap:22px;padding:max(28px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
@@ -61,6 +62,7 @@ body.inst #t1{grid-area:t;align-self:end}
 <li><span><img src="icon-180.png" alt=""></span><span>Quitte Safari et touche l'icône <b>Essai ville</b><small>Une ancienne icône ouvre Safari ? Supprime-la avant.</small></span></li>
 </ol></section><button id="la" type="button" hidden>Jouer ici quand même</button>
 <form id="f" hidden><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe"><button type="submit">Ouvrir</button></form>
+<section id="ar" hidden><p>Le jeu s'est fermé tout seul <b id="aq"></b>. Ton iPhone a sans doute manqué de mémoire.</p><button id="al" type="button">Ouvrir en version allégée</button><button id="an" type="button">Réessayer en version normale</button></section>
 <button id="re" type="button" hidden>Réessayer</button>
 <div id="bar" hidden><i></i></div>
 <p id="msg" role="status">Chargement…</p>
@@ -98,10 +100,13 @@ async function ouvrir(pw){el('f').hidden=el('re').hidden=true;say('Ouverture…'
       const d=await dec(await lit(m.f[i][0]),pw);if(!d)throw 0;const u=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).blob(),
         n=new DataView(await u.slice(0,4).arrayBuffer()).getUint32(0,true);
       for(const [f,o,l] of JSON.parse(await u.slice(4,4+n).text())){const b=u.slice(4+n+o,4+n+o+l,T[f.split('.').pop()]||'');if(f==='index.html')page=await b.text();else F[f]=b}}
-    page=page.replace('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Essai ville"></head>');document.open();document.write(page);document.close()}
+    page=page.replace('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Essai ville"></head>');const pg=page;page=null;document.open();document.write(pg);document.close()}
   catch(e){console.error(e);dl=null;rate(pw)}}
 function rate(pw){ouvre=0;el('bar').hidden=true;say('Chargement impossible : vérifie ta connexion.');el('re').hidden=false;el('re').onclick=()=>ouvrir(pw)}
 el('f').addEventListener('submit',e=>{e.preventDefault();const p=el('pw').value.trim();if(p)ouvrir(p)});
+/* après une fermeture brutale, on ne relance pas tout seul : iOS finirait par bloquer la page */
+if(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<600){let c='';try{const a=JSON.parse(window.name||'null');if(a&&a.wk===2)c=a.e;if(a&&a.wk===1)c='fini'}catch(_){}c=c||LS.get('weelking-essai')||'fini';
+ if(c!=='fini'){el('aq').textContent=c==='En jeu'?'pendant la partie':'pendant l’ouverture, à l’étape « '+c+' »';el('ar').hidden=false;say('');const n=await new Promise(r=>{el('al').onclick=()=>r(0);el('an').onclick=()=>r(1)});el('ar').hidden=true;if(n){LS.set('weelking-essai','fini');try{window.name=''}catch(_){}}}}
 const g=LS.get('wkv-pw');if(g){ouvrir(g);return}
 el('f').hidden=false;say('Le même mot de passe que ton jeu, une seule fois.');
 })();
