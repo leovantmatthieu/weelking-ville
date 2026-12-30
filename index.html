@@ -43,6 +43,7 @@ body.inst #t1{grid-area:t;align-self:end}
 #inst b{color:#c6ff1a;font-weight:700}#inst small{display:block;font-size:13.5px;color:#c3cabd;margin-top:2px}
 #ar{display:flex;flex-direction:column;align-items:flex-start;gap:10px}#ar p{margin:0;font-size:17px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.8)}#ar b{color:#c6ff1a;font-weight:700}
 #la,#al{height:44px;padding:0;background:none;color:#d5dbd0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+#ar.deux #al{height:48px;padding:0 24px;background:#c6ff1a;color:#10160a;font-size:17px;font-weight:700;text-decoration:none}#ar.deux #an{height:44px;padding:0;background:none;color:#d5dbd0;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 @media (max-height:350px){#inst ol{gap:3px}#inst li{min-height:48px;font-size:15px}#inst li>span:first-child,#inst li img{width:40px;height:40px}#inst small{font-size:13px;margin-top:0}}
 @media (orientation:portrait){
   body.inst #box{inset:0;grid-template:'t' auto 'i' auto 'l' auto/minmax(0,420px);align-content:start;gap:22px;padding:max(28px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
@@ -108,7 +109,7 @@ el('f').addEventListener('submit',e=>{e.preventDefault();const p=el('pw').value.
 if(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<600){let c='';try{const a=JSON.parse(window.name||'null');if(a&&a.wk===2)c=a.e;if(a&&a.wk===1)c='gl'}catch(_){}
  if(c!=='gl'){c=c||LS.get('weelking-essai')||'fini';const t=Date.now(),ec=t-(+LS.get('wkv-vie')||0);let nv='';try{nv=performance.getEntriesByType('navigation')[0].type}catch(_){}
   const v=c!=='fini'&&(ec<(c==='En jeu'?6e3:15e3)||nv==='reload'&&ec<6e4);let l=0,nb=v?(+LS.get('wkv-nb')||0)+1:0;LS.set('wkv-nb',nb);
-  if(v){el('aq').textContent=c==='En jeu'?'pendant la partie':'pendant l’ouverture, à l’étape « '+c+' »';el('ar').hidden=false;say('');l=await new Promise(r=>{el('al').onclick=()=>r(1);el('an').onclick=()=>r(0)});el('ar').hidden=true}
+  if(v){el('aq').textContent=c==='En jeu'?'pendant la partie':'pendant l’ouverture, à l’étape « '+c+' »';if(nb>1){el('as').textContent='C’est la '+nb+'e fois de suite : la version allégée passera mieux.';el('ar').className='deux';el('al').textContent='Ouvrir en version allégée';el('ar').append(el('an'))}el('ar').hidden=false;say('');l=await new Promise(r=>{el('al').onclick=()=>r(1);el('an').onclick=()=>r(0)});el('ar').hidden=true}
   LS.set('weelking-essai','fini');try{window.name=''}catch(_){}LS.set('wkv-coup',JSON.stringify({t:Date.now(),v:v?1:0,e:c,l}))}}
 const g=LS.get('wkv-pw');if(g){ouvrir(g);return}
 el('f').hidden=false;say('Le même mot de passe que ton jeu, une seule fois.');
